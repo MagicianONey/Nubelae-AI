@@ -1,0 +1,6 @@
+{
+  "name": "Nebulae AI",
+  "description": "A futuristic, cosmic-inspired AI assistant for instant answers, writing, coding, and creative exploration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #050711;
+    color: #f1f5ff;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+  }
+
+  /* Custom subtle cosmic scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.24);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(56, 189, 248, 0.42);
+  }
+}
+
+/* Nebula ambient glow and subtle starlight drift */
+@keyframes nebula-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0) scale(1.04);
+    opacity: 0.72;
+  }
+}
+
+@keyframes galaxy-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nebula-orb {
+  animation: nebula-drift 14s ease-in-out infinite;
+}
+
+.galaxy-orbit {
+  animation: galaxy-spin 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nebula-orb,
+  .galaxy-orbit {
+    animation: none;
+  }
+}
